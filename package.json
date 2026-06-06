@@ -1,0 +1,19 @@
+{
+  "name": "romancer",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @romancer/studio & npm run dev -w @romancer/agent-server",
+    "dev:ui": "npm run dev -w @romancer/studio",
+    "dev:agent": "npm run dev -w @romancer/agent-server",
+    "build": "npm run build -w @romancer/rom-core && npm run build -w @romancer/patch-engine && npm run build -w @romancer/studio && npm run build -w @romancer/agent-server",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test:contra": "node scripts/test-contra.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
